@@ -11,20 +11,32 @@ import { seek, services, situations, steps } from "./data/content";
 export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF6EF] text-[#33473B]">
-      <header className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5 border-b border-[#33473B]/10">
+        <span className="text-sm font-semibold tracking-wide">Ítala Guimarães</span>
+        <div className="flex items-center gap-5 text-xs font-medium">
+          <a href="#como-funciona" className="hover:text-[#C6A15B]">Como funciona</a>
+          <a href="#servicos" className="hover:text-[#C6A15B]">Atendimentos</a>
+          <a href="#duvidas" className="hover:text-[#C6A15B]">Dúvidas</a>
+          <a href="#solicitar" className="rounded-full bg-[#33473B] px-4 py-2 text-[#FAF6EF] hover:bg-[#26362C]">
+            Solicitar
+          </a>
+        </div>
+      </nav>
+
+      <header className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-2">
         <div>
           <Eyebrow>Comunicação Intuitiva Animal</Eyebrow>
           <h1 className="mt-4 text-4xl font-semibold leading-tight md:text-5xl">
             Seu animal tem algo a te dizer.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[#33473B]/80">
-            Escuta intuitiva, acolhedora e respeitosa para animais vivos e desencarnados.
+            Escuta intuitiva, acolhedora e respeitosa para animais vivos e desencarnados. Atendimento 100% online.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href={WA_GENERIC} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#33473B] px-6 py-3 text-sm font-medium text-[#FAF6EF]">
-              Solicitar sessão <ArrowRight className="h-4 w-4" />
+            <a href={WA_GENERIC} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#33473B] px-6 py-3 text-sm font-medium text-[#FAF6EF] transition hover:bg-[#26362C]">
+              Solicitar sessão <ArrowRight className="h-4 w-4 text-[#C6A15B]" />
             </a>
-            <a href="#como-funciona" className="inline-flex items-center gap-2 rounded-full border border-[#33473B]/25 px-6 py-3 text-sm font-medium">
+            <a href="#como-funciona" className="inline-flex items-center gap-2 rounded-full border border-[#C6A15B] px-6 py-3 text-sm font-medium text-[#33473B] transition hover:bg-[#C6A15B]/15">
               Como funciona <ArrowDown className="h-4 w-4" />
             </a>
           </div>
@@ -32,7 +44,7 @@ export default function App() {
         <img src={heroImg} alt="Tutora e animal em momento de conexão" className="w-full rounded-3xl object-cover shadow-sm" />
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
+      <section className="mx-auto max-w-6xl px-6 py-14">
         <Eyebrow>Quando buscar</Eyebrow>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {situations.map((s) => (
@@ -45,7 +57,7 @@ export default function App() {
         </div>
       </section>
 
-      <section id="como-funciona" className="mx-auto max-w-6xl px-6 py-16">
+      <section id="como-funciona" className="mx-auto max-w-6xl px-6 py-14">
         <Eyebrow>Como funciona</Eyebrow>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {steps.map(({ n, icon: Icon, title, text }) => (
@@ -61,7 +73,7 @@ export default function App() {
         </div>
       </section>
 
-      <section id="servicos" className="mx-auto max-w-6xl px-6 py-16">
+      <section id="servicos" className="mx-auto max-w-6xl px-6 py-14">
         <Eyebrow>Atendimentos</Eyebrow>
         <div className="mt-6 grid gap-6 md:grid-cols-3">
           {services.map(({ icon: Icon, badge, title, text, items }) => (
@@ -83,7 +95,7 @@ export default function App() {
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-14 md:grid-cols-2">
         <img src={seniorImg} alt="Cuidado com animal idoso" className="w-full rounded-3xl object-cover" />
         <div className="space-y-4">
           <Eyebrow>O que você encontra</Eyebrow>
@@ -101,6 +113,11 @@ export default function App() {
 
       <FaqSection />
       <ContactForm />
+
+      <footer className="border-t border-[#33473B]/15 px-6 py-10 text-center text-xs text-[#33473B]/75">
+        <p className="font-medium text-[#33473B]">© {new Date().getFullYear()} Ítala Guimarães · italaguimaraes.com.br</p>
+        <p className="mt-2">Atendimento complementar online — não substitui diagnóstico ou acompanhamento médico-veterinário.</p>
+      </footer>
     </div>
   );
 }
